@@ -25,7 +25,6 @@ abstract class BaseApprover implements Approver {
     return approver;
   }
 
-  //! Este método debe de ser implementado por las subclases.
   abstract approveRequest(amount: number): void;
 
   protected next(amount: number): void {
@@ -34,33 +33,40 @@ abstract class BaseApprover implements Approver {
       return;
     } 
     
-    
     console.log('Solicitud no pudo ser aprobada.');
-    
   }
 }
 
 // 3. Clases Concretas de Aprobadores
 
 class Supervisor extends BaseApprover {
-  // TODO: Implementar el método approveRequest si el monto es menor o igual a 1000
-  // TODO: Si el monto es mayor a 1000, pasar la solicitud al siguiente aprobador
   override approveRequest(amount: number): void {
-    throw new Error('Method not implemented.');
+    if( amount <= 1000 ) {
+      console.log('%cSupervisor: Solicitud aprobada', COLORS.blue);
+      return;
+    }
+
+    console.log('Supervisor: Pasando a manager');
+    super.next(amount);
   }
 }
 
 class Manager extends BaseApprover {
-  //TODO: Implementar el método approveRequest si el monto es menor o igual a 5000
-  // TODO: Si el monto es mayor a 5000, pasar la solicitud al siguiente aprobador
-
   override approveRequest(amount: number): void {
-    throw new Error('Method not implemented.');
+    if( amount <= 5000 ) {
+      console.log('%cManager: Solicitud aprobada', COLORS.blue);
+      return;
+    }
+
+    console.log('Manager: Pasando a director');
+    super.next(amount);
   }
 }
 
 class Director extends BaseApprover {
-  // TODO: Implementar el método approveRequest si el monto
+  override approveRequest(amount: number): void {
+    console.log('%cDirector: Solicitud aprobada', COLORS.green);
+  }
 }
 
 // 4. Código Cliente para probar la cadena de responsabilidad

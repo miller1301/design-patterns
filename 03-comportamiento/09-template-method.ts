@@ -26,3 +26,59 @@
  * ya que define un esqueleto general del algoritmo en una clase base
  * y delega los detalles específicos a las subclases.
  */
+
+import { COLORS } from '../helpers/colors.ts';
+
+
+abstract class HotBeverage {
+    prepare(): void {
+        this.boilWater();
+        this.addMainIngredient();
+        this.pourInCup();
+        this.addCondiments();
+    }
+
+    private boilWater() {
+        console.log('Hirviendo agua...');
+    }
+
+    private pourInCup() {
+        console.log('Sirviendo en la taza...');
+    }
+
+    protected abstract addMainIngredient(): void;
+    protected abstract addCondiments(): void;
+}
+
+class Tea extends HotBeverage {
+    protected addMainIngredient(): void {
+        console.log('Añadiendo bolsa de té');
+    }
+
+    protected addCondiments(): void {
+        console.log('Añadiendo miel y limón');
+    }
+}
+
+class Coffee extends HotBeverage {
+    protected addMainIngredient(): void {
+        console.log('Añadiendo café molido');
+    }
+
+    protected addCondiments(): void {
+        console.log('Añadiendo azúcar y leche');
+    }
+}
+
+function main() {
+    console.log('%cPreparando el té', COLORS.green);
+    const tea = new Tea();
+    tea.prepare();
+
+    console.log('%c\nPreparando café', COLORS.brown);
+    const coffee = new Coffee();
+    coffee.prepare();
+}
+
+main();
+
