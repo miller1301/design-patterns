@@ -12,88 +12,75 @@
 
 import { COLORS } from '../helpers/colors.ts';
 
+
 interface Handler {
-  setNext(handler: Handler): Handler;
-  handle(request: string): void;
+    setNext(handler: Handler): Handler;
+    handle(request: string): void;
+
 }
 
 abstract class BaseHandler implements Handler {
-  private nextHandler?: Handler;
-
-  setNext(handler: Handler): Handler {
-    this.nextHandler = handler;
-    return handler;
-  }
-
-  handle(request: string): void {
-    if (this.nextHandler) {
-      this.nextHandler.handle(request);
+    private nextHandler?: Handler;
+    
+    setNext(handler: Handler): Handler {
+        this.nextHandler = handler;
+        return handler;
     }
-  }
+    
+    handle(request: string): void {
+        if(this.nextHandler) {
+            this.nextHandler.handle(request);
+        }
+    }
 }
 
-// Soporte básico
+
 class BasicSupport extends BaseHandler {
-  override handle(request: string): void {
-    if (request === 'básico') {
-      console.log(
-        'Soporte básico: %cResolviendo problema básico',
-        COLORS.green
-      );
-      return;
-    }
+    override handle(request: string): void {
+        if( request === 'básico' ) {
+            console.log('%cResolviendo problema básico', COLORS.green);
+            return;
+        }
 
-    console.log('Soporte básico: Pasando el problema a soporte avanzado');
-    super.handle(request);
-  }
+        console.log('Soporte básico: Pasando problema a soporte avanzado');
+        super.handle(request);
+    }
 }
 
-class AdvancedSupport extends BaseHandler {
-  override handle(request: string): void {
-    if (request === 'avanzado') {
-      console.log(
-        'Soporte avanzado: %cResolviendo problema avanzado',
-        COLORS.yellow
-      );
-      return;
-    }
+class AdvanceSupport extends BaseHandler {
+    override handle(request: string): void {
+        if( request === 'avanzado' ) {
+            console.log('%cResolviendo problema avanzado', COLORS.yellow);
+            return;
+        }
 
-    console.log(
-      'Soporte avanzado: %cPasando el problema a soporte experto',
-      COLORS.purple
-    );
-    super.handle(request);
-  }
+        console.log('Soporte avanzado: Pasando problema a soporte experto');
+        super.handle(request);
+    }
 }
 
 class ExpertSupport extends BaseHandler {
-  override handle(request: string): void {
-    if (request === 'experto') {
-      console.log(
-        'Soporte experto: %cResolviendo problema experto',
-        COLORS.yellow
-      );
-      return;
-    }
+    override handle(request: string): void {
+        if( request === 'experto' ) {
+            console.log('%cResolviendo problema experto', COLORS.red);
+            return;
+        }
 
-    console.log(
-      '%cSoporte experto: No hay nada que hacer... bye bye',
-      COLORS.red
-    );
-  }
+        console.log('Soporte experto: No hay nada que hacer');
+        super.handle(request);
+    }
 }
 
+
+
 function main() {
-  const basicSupport = new BasicSupport();
-  const advancedSupport = new AdvancedSupport();
-  const expertSupport = new ExpertSupport();
+    const basicSupport = new BasicSupport();
+    const advanceSupport = new AdvanceSupport();
+    const expertSupport = new ExpertSupport();
 
-  basicSupport.setNext(advancedSupport).setNext(expertSupport);
+    basicSupport.setNext(advanceSupport).setNext(expertSupport);
 
-  basicSupport.handle('básico');
-  basicSupport.handle('avanzado');
-  basicSupport.handle('experto');
-  basicSupport.handle('nuclear');
+    basicSupport.handle('experto');
 }
 
 main();

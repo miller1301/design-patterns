@@ -30,7 +30,6 @@ class WeatherStation {
   // Agregar un Observer
   subscribe(observer: Observer): void {
     this.observers.push(observer);
-    observer.update(this.weatherData);
 
     console.log(
       '%cNueva aplicación suscrita al sistema meteorológico.',
@@ -40,7 +39,8 @@ class WeatherStation {
 
   // Eliminar un Observer
   unsubscribe(observer: Observer): void {
-    this.observers = this.observers.filter((sub) => sub !== observer);
+    this.observers = this.observers.filter(app => app !== observer);
+
     console.log(`%cUna aplicación se ha dado de baja`, COLORS.red);
   }
 

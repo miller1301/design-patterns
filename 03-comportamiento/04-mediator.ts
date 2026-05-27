@@ -12,72 +12,64 @@
 
 import { COLORS } from '../helpers/colors.ts';
 
-// Chatroom
+
 class ChatRoom {
-  private users: User[] = [];
-  public title: string;
+    private users: User[] = [];
+    private title: string;
 
-  constructor(title: string) {
-    this.title = title;
-  }
-
-  addUser(user: User) {
-    this.users.push(user);
-  }
-
-  sendMessage(sender: User, message: string): void {
-    const usersToSend = this.users.filter((user) => user !== sender);
-
-    for (const user of usersToSend) {
-      user.receiveMessage(sender, message);
-      // if (user !== sender) {
-      // user.receiveMessage(sender, message)
-      // }
+    constructor( title: string ) {
+        this.title = title;
     }
-  }
+
+    addUser( user: User ): void {
+        this.users.push(user);
+    }
+
+    sendMessage( sender: User, message: string ): void {
+        const usersToSend = this.users.filter(user => user !== sender);
+
+        for (const user of usersToSend) {
+            user.receiveMessage(sender, message);
+        }
+    }
 }
+
 
 class User {
-  private username: string;
-  private chatRoom: ChatRoom;
+    private username: string;
+    private chatRoom: ChatRoom;
 
-  constructor(username: string, chatroom: ChatRoom) {
-    this.username = username;
-    this.chatRoom = chatroom;
+    constructor( username: string, chatRoom: ChatRoom ) {
+        this.username = username;
+        this.chatRoom = chatRoom;
 
-    chatroom.addUser(this);
-  }
+        chatRoom.addUser(this);
+    }
 
-  sendMessage(message: string): void {
-    console.log(
-      `\n\n\n%c${this.username} envía: %c${message} `,
-      COLORS.blue,
-      COLORS.white
-    );
-    this.chatRoom.sendMessage(this, message);
-  }
+    sendMessage( message: string ): void {
+        console.log(`\n\n\n%c${this.username} envía: %c${message}`, COLORS.blue, COLORS.white);
+        this.chatRoom.sendMessage(this, message);
+    }
 
-  receiveMessage(sender: User, message: string): void {
-    console.log(
-      `%c${this.username} recibe de ${sender.username}: %c${message} `,
-      COLORS.blue,
-      COLORS.white
-    );
-  }
+    receiveMessage( sender: User, message: string ): void {
+        console.log(`%c${this.username} recibe de ${sender.username}: %c${message}`, COLORS.blue, COLORS.white);
+    }
 }
 
+
 function main() {
-  const chatRoom = new ChatRoom('Grupo de trabajo');
+    const chatRoom = new ChatRoom('Grupo de Trabajo');
+    const user1 = new User('Santiago', chatRoom);
+    const user2 = new User('Fernando', chatRoom);
+    const user3 = new User('Juliana', chatRoom);
 
-  const user1 = new User('Fernando', chatRoom);
-  const user2 = new User('Gastón', chatRoom);
-  const user3 = new User('Mariangel', chatRoom);
+    user1.sendMessage('Hola a todos!');
+    user2.sendMessage('Hola Santiago, como estas?');
+    user3.sendMessage('Hola Santiago, Fernando, como estan?');
 
-  user1.sendMessage('Hola a todos!');
-  user2.sendMessage('Hola Fernando, ¿Cómo estás?');
-  user3.sendMessage('Hola Fernando, Gastón, ¿Cómo están?');
-
-  console.log('\n\n');
+    console.log('\n\n');
 }
 
 main();
+
+

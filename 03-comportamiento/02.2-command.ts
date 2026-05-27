@@ -67,11 +67,7 @@ class TextEditor {
 
 // 3. Clases de Comandos Concretos
 class CopyCommand implements Command {
-  private editor: TextEditor;
-
-  constructor(textEditor: TextEditor) {
-    this.editor = textEditor;
-  }
+  constructor( private editor: TextEditor ) {}
 
   execute(): void {
     this.editor.copy();
@@ -79,11 +75,7 @@ class CopyCommand implements Command {
 }
 
 class PasteCommand implements Command {
-  private editor: TextEditor;
-
-  constructor(textEditor: TextEditor) {
-    this.editor = textEditor;
-  }
+  constructor( private editor: TextEditor ) {}
 
   execute(): void {
     this.editor.paste();
@@ -91,11 +83,7 @@ class PasteCommand implements Command {
 }
 
 class UndoCommand implements Command {
-  private editor: TextEditor;
-
-  constructor(textEditor: TextEditor) {
-    this.editor = textEditor;
-  }
+  constructor( private editor: TextEditor ) {}
 
   execute(): void {
     this.editor.undo();
@@ -108,11 +96,11 @@ class Toolbar {
   private commands: Record<string, Command> = {};
 
   setCommand(button: string, command: Command): void {
-    this.commands[button] = command;
+    this.commands[button] = command;   
   }
 
   clickButton(button: string): void {
-    if (this.commands[button]) {
+    if( this.commands[button] ) {
       this.commands[button].execute();
       return;
     }

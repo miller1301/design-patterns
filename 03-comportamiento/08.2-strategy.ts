@@ -72,9 +72,8 @@ class GermanyTaxStrategy implements TaxStrategy {
 // Clase Contexto - TaxCalculator
 class TaxCalculator {
   private strategy: TaxStrategy;
-
-  // TODO: Implementar el constructor recibiendo la estrategia a usar
-  constructor(strategy: TaxStrategy) {
+  
+  constructor( strategy: TaxStrategy ) {
     this.strategy = strategy;
   }
 

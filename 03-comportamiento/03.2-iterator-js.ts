@@ -28,7 +28,6 @@ class PokemonCollection {
     this.pokemons.push(pokemon);
   }
 
-  //TODO: Implementación del iterador usando una función generadora
   *getPokemons(): IterableIterator<Pokemon> {
     for (const pokemon of this.pokemons) {
       yield pokemon;

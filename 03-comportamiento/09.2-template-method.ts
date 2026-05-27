@@ -70,6 +70,7 @@ abstract class RoomCleaning {
     console.log('Saliendo de la habitación y marcándola como limpia.');
   }
 
+  // Método abstracto para limpieza específica
   protected abstract specificCleaning(): void;
 }
 

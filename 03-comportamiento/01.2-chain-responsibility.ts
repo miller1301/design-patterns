@@ -25,15 +25,14 @@ abstract class BaseApprover implements Approver {
     return approver;
   }
 
-  //! Este método debe de ser implementado por las subclases.
   abstract approveRequest(amount: number): void;
 
   protected next(amount: number): void {
     if (this.nextApprover) {
       this.nextApprover.approveRequest(amount);
       return;
-    }
-
+    } 
+    
     console.log('Solicitud no pudo ser aprobada.');
   }
 }
@@ -42,35 +41,31 @@ abstract class BaseApprover implements Approver {
 
 class Supervisor extends BaseApprover {
   override approveRequest(amount: number): void {
-    if (amount <= 1000) {
-      console.log(
-        `Supervisor aprueba la compra de %c$${amount}`,
-        COLORS.yellow
-      );
+    if( amount <= 1000 ) {
+      console.log('%cSupervisor: Solicitud aprobada', COLORS.blue);
       return;
     }
 
-    this.next(amount);
+    console.log('Supervisor: Pasando a manager');
+    super.next(amount);
   }
 }
 
 class Manager extends BaseApprover {
   override approveRequest(amount: number): void {
-    if (amount <= 5000) {
-      console.log(
-        `Supervisor aprueba la compra de %c$${amount}`,
-        COLORS.yellow
-      );
+    if( amount <= 5000 ) {
+      console.log('%cManager: Solicitud aprobada', COLORS.blue);
       return;
     }
 
-    this.next(amount);
+    console.log('Manager: Pasando a director');
+    super.next(amount);
   }
 }
 
 class Director extends BaseApprover {
   override approveRequest(amount: number): void {
-    console.log(`Director aprueba la compra de %c$${amount}`, COLORS.yellow);
+    console.log('%cDirector: Solicitud aprobada', COLORS.green);
   }
 }
 

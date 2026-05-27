@@ -42,9 +42,11 @@ class ControlTower {
 
   // Enviar un mensaje de un avión a todos los demás
   sendMessage(sender: Airplane, message: string): void {
-    this.airplanes
-      .filter((airplane) => airplane !== sender)
-      .forEach((airplane) => airplane.receiveMessage(sender, message));
+    const airplanesToSend = this.airplanes.filter(airplane => airplane !== sender);
+    
+    for (const airPlanes of airplanesToSend) {
+      airPlanes.receiveMessage(sender, message);
+    }
   }
 
   // Coordinación de aterrizaje
@@ -95,7 +97,6 @@ class Airplane {
   // Solicitar despegue a la torre de control
   requestTakeoff(): void {
     console.log(`${this.id} solicita permiso para despegar.`);
-
     this.controlTower.requestTakeoff(this);
   }
 
